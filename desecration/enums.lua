@@ -40,11 +40,15 @@ mod.Effects.STICKY_NICKEL_PUDDLE = Isaac.GetEntitySubTypeByName("Sticky Nickel P
 mod.Effects.FAKE_WALL_HANDLER = Isaac.GetEntitySubTypeByName("Fake Wall Handler")
 
 EntityType = EntityType or {}
-EntityType.EFFECT_PROXY = Isaac.GetEntityTypeByName("Effect Proxy")
 EntityType.ENTITY_BLIND_BAT = 803
 EntityType.ENTITY_VESSEL = 858
 EntityType.BLIND_BAT = EntityType.ENTITY_BLIND_BAT
 EntityType.VESSEL = EntityType.ENTITY_VESSEL
+
+EntitySubType = EntitySubType or {}
+EntitySubType.BLEEDING_DEATHS_HEAD = Isaac.GetEntitySubTypeByName("Bleeding Death's Head")
+EntitySubType.SCARRED_DEATHS_HEAD = Isaac.GetEntitySubTypeByName("Scarred Death's Head")
+EntitySubType.WALKING_DEATH = Isaac.GetEntitySubTypeByName("Walking Death")
 
 CollectibleType = CollectibleType or {}
 CollectibleType.MIXED_VEGGIES = Isaac.GetItemIdByName("Mixed Veggies")

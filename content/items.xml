@@ -2,8 +2,8 @@
 
 	<!-- Collectibles -->
 	<passive id="0" name="Mixed Veggies" quality="2" gfx="desecration_mixedveggies.png"
-			 description="HP + DMG up"
-			 damage="0.15" hearts="4" maxhearts="2"
+			 description="HP + DMG up, you feel green"
+			 damage="0.15" hearts="4" maxhearts="2" weirdness="1"
 			 tags="nolostbr"
 	/>
 	<passive id="1" name="Bloody Feather" quality="1" gfx="desecration_bloodyfeather.png"

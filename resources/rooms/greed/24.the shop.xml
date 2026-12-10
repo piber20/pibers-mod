@@ -636,83 +636,6 @@
 			<entity type="90" variant="0" subtype="0" weight="1.0"/>
 		</spawn>
 	</room>
-	<room variant="26" name="Wave (easy)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="1" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="6" y="11">
-			<entity type="55" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="1" y="12">
-			<entity type="55" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="11" y="12">
-			<entity type="55" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="27" name="Wave (easy)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="1" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="1" y="1">
-			<entity type="55" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="3" y="1">
-			<entity type="55" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="9" y="1">
-			<entity type="55" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="11" y="1">
-			<entity type="55" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="28" name="Wave (easy)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="1" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="1" y="1">
-			<entity type="55" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="11" y="1">
-			<entity type="55" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="1" y="12">
-			<entity type="55" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="11" y="12">
-			<entity type="55" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="29" name="Wave (easy)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="1" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="6" y="1">
-			<entity type="55" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="1" y="12">
-			<entity type="55" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="6" y="12">
-			<entity type="55" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="11" y="12">
-			<entity type="55" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
 	<room variant="30" name="Wave (easy)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="1" weight="1.0">
 		<door exists="True" x="-1" y="3"/>
 		<door exists="True" x="-1" y="10"/>
@@ -1204,20 +1127,6 @@
 			<entity type="92" variant="0" subtype="0" weight="1.0"/>
 		</spawn>
 	</room>
-	<room variant="49" name="Wave (easy)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="1" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="1" y="12">
-			<entity type="52" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="11" y="12">
-			<entity type="52" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
 	<room variant="50" name="Wave (easy)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="1" weight="1.0">
 		<door exists="True" x="-1" y="3"/>
 		<door exists="True" x="-1" y="10"/>
@@ -1238,107 +1147,6 @@
 		<door exists="True" x="13" y="10"/>
 		<spawn x="6" y="2">
 			<entity type="50" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="52" name="Wave (easy)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="1" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="1" y="12">
-			<entity type="51" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="11" y="12">
-			<entity type="51" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="53" name="Wave (easy)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="1" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="1" y="1">
-			<entity type="51" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="11" y="12">
-			<entity type="51" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="54" name="Wave (easy)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="1" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="6" y="2">
-			<entity type="51" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="55" name="Wave (easy)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="1" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="6" y="11">
-			<entity type="51" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="56" name="Wave (easy)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="1" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="1" y="12">
-			<entity type="48" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="11" y="12">
-			<entity type="48" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="57" name="Wave (easy)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="1" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="6" y="1">
-			<entity type="283" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="1" y="12">
-			<entity type="283" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="11" y="12">
-			<entity type="283" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="58" name="Wave (easy)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="1" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="2" y="11">
-			<entity type="38" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="5" y="11">
-			<entity type="38" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="7" y="11">
-			<entity type="38" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="10" y="11">
-			<entity type="38" variant="1" subtype="0" weight="1.0"/>
 		</spawn>
 	</room>
 	<room variant="59" name="Wave (easy)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="1" weight="1.0">
@@ -1710,23 +1518,6 @@
 			<entity type="27" variant="0" subtype="0" weight="1.0"/>
 		</spawn>
 	</room>
-	<room variant="74" name="Wave (medium)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="5" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="4" y="2">
-			<entity type="55" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="8" y="2">
-			<entity type="55" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="6" y="3">
-			<entity type="288" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
 	<room variant="75" name="Wave (medium)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="5" weight="1.0">
 		<door exists="True" x="-1" y="3"/>
 		<door exists="True" x="-1" y="10"/>
@@ -1748,26 +1539,6 @@
 		</spawn>
 		<spawn x="8" y="12">
 			<entity type="246" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="76" name="Wave (medium)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="5" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="1" y="1">
-			<entity type="288" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="11" y="1">
-			<entity type="288" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="5" y="2">
-			<entity type="38" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="7" y="2">
-			<entity type="38" variant="1" subtype="0" weight="1.0"/>
 		</spawn>
 	</room>
 	<room variant="77" name="Wave (medium)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="5" weight="1.0">
@@ -1824,32 +1595,6 @@
 		</spawn>
 		<spawn x="11" y="12">
 			<entity type="287" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="81" name="Wave (medium)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="5" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="6" y="10">
-			<entity type="38" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="1" y="12">
-			<entity type="38" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="3" y="12">
-			<entity type="38" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="6" y="12">
-			<entity type="38" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="9" y="12">
-			<entity type="38" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="11" y="12">
-			<entity type="38" variant="1" subtype="0" weight="1.0"/>
 		</spawn>
 	</room>
 	<room variant="82" name="Wave (medium)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="5" weight="1.0">
@@ -2148,55 +1893,6 @@
 			<entity type="17" variant="1" subtype="0" weight="1.0"/>
 		</spawn>
 	</room>
-	<room variant="96" name="Wave (medium)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="5" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="2" y="2">
-			<entity type="41" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="4" y="2">
-			<entity type="41" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="8" y="2">
-			<entity type="41" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="10" y="2">
-			<entity type="41" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="6" y="4">
-			<entity type="283" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="97" name="Wave (medium)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="5" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="6" y="10">
-			<entity type="41" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="2" y="11">
-			<entity type="254" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="4" y="11">
-			<entity type="41" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="8" y="11">
-			<entity type="41" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="10" y="11">
-			<entity type="254" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="6" y="12">
-			<entity type="283" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
 	<room variant="98" name="Wave (medium)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="5" weight="1.0">
 		<door exists="True" x="-1" y="3"/>
 		<door exists="True" x="-1" y="10"/>
@@ -2238,52 +1934,6 @@
 			<entity type="92" variant="0" subtype="0" weight="1.0"/>
 		</spawn>
 	</room>
-	<room variant="99" name="Wave (medium)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="5" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="1" y="10">
-			<entity type="38" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="11" y="10">
-			<entity type="38" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="3" y="11">
-			<entity type="15" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="6" y="11">
-			<entity type="38" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="9" y="11">
-			<entity type="15" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="100" name="Wave (medium)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="5" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="2" y="2">
-			<entity type="38" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="10" y="2">
-			<entity type="38" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="6" y="3">
-			<entity type="15" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="2" y="12">
-			<entity type="15" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="10" y="12">
-			<entity type="15" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
 	<room variant="101" name="Wave (medium)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="5" weight="1.0">
 		<door exists="True" x="-1" y="3"/>
 		<door exists="True" x="-1" y="10"/>
@@ -2305,57 +1955,6 @@
 		</spawn>
 		<spawn x="11" y="3">
 			<entity type="15" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="102" name="Wave (medium)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="5" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="6" y="1">
-			<entity type="52" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="1" y="12">
-			<entity type="52" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="11" y="12">
-			<entity type="52" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="103" name="Wave (medium)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="5" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="6" y="10">
-			<entity type="48" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="4" y="12">
-			<entity type="48" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="8" y="12">
-			<entity type="48" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="104" name="Wave (medium)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="5" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="6" y="1">
-			<entity type="52" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="4" y="2">
-			<entity type="48" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="8" y="2">
-			<entity type="48" variant="0" subtype="0" weight="1.0"/>
 		</spawn>
 	</room>
 	<room variant="105" name="Wave (medium)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="5" weight="1.0">
@@ -2418,29 +2017,6 @@
 			<entity type="26" variant="2" subtype="0" weight="1.0"/>
 		</spawn>
 	</room>
-	<room variant="108" name="Wave (medium)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="5" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="4" y="1">
-			<entity type="55" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="8" y="1">
-			<entity type="55" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="2" y="2">
-			<entity type="26" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="10" y="2">
-			<entity type="26" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="6" y="3">
-			<entity type="26" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
 	<room variant="109" name="Wave (medium)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="5" weight="1.0">
 		<door exists="True" x="-1" y="3"/>
 		<door exists="True" x="-1" y="10"/>
@@ -2459,40 +2035,6 @@
 		</spawn>
 		<spawn x="11" y="12">
 			<entity type="287" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="110" name="Wave (medium)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="5" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="6" y="10">
-			<entity type="51" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="5" y="11">
-			<entity type="51" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="7" y="11">
-			<entity type="51" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="111" name="Wave (medium)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="5" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="4" y="11">
-			<entity type="255" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="6" y="11">
-			<entity type="51" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="8" y="11">
-			<entity type="255" variant="0" subtype="0" weight="1.0"/>
 		</spawn>
 	</room>
 	<room variant="112" name="Wave (medium)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="5" weight="1.0">
@@ -2515,29 +2057,6 @@
 			<entity type="255" variant="0" subtype="0" weight="1.0"/>
 		</spawn>
 		<spawn x="11" y="12">
-			<entity type="255" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="113" name="Wave (medium)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="5" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="4" y="1">
-			<entity type="38" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="8" y="1">
-			<entity type="38" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="1" y="11">
-			<entity type="255" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="11" y="11">
-			<entity type="255" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="6" y="12">
 			<entity type="255" variant="0" subtype="0" weight="1.0"/>
 		</spawn>
 	</room>
@@ -3174,46 +2693,6 @@
 			<entity type="212" variant="0" subtype="0" weight="1.0"/>
 		</spawn>
 	</room>
-	<room variant="138" name="Wave (hard)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="10" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="6" y="1">
-			<entity type="287" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="10" y="6">
-			<entity type="38" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="1" y="7">
-			<entity type="38" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="6" y="12">
-			<entity type="287" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="139" name="Wave (hard)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="10" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="1" y="1">
-			<entity type="283" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="11" y="1">
-			<entity type="287" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="1" y="12">
-			<entity type="287" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="11" y="12">
-			<entity type="283" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
 	<room variant="140" name="Wave (hard)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="10" weight="1.0">
 		<door exists="True" x="-1" y="3"/>
 		<door exists="True" x="-1" y="10"/>
@@ -3514,77 +2993,6 @@
 			<entity type="209" variant="0" subtype="0" weight="1.0"/>
 		</spawn>
 	</room>
-	<room variant="152" name="Wave (hard)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="10" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="6" y="2">
-			<entity type="48" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="6" y="11">
-			<entity type="48" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="153" name="Wave (hard)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="10" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="1" y="1">
-			<entity type="48" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="11" y="12">
-			<entity type="48" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="154" name="Wave (hard)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="10" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="5" y="1">
-			<entity type="93" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="6" y="1">
-			<entity type="48" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="7" y="1">
-			<entity type="92" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="5" y="12">
-			<entity type="92" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="6" y="12">
-			<entity type="48" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="7" y="12">
-			<entity type="93" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="155" name="Wave (hard)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="10" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="4" y="11">
-			<entity type="39" variant="3" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="6" y="11">
-			<entity type="51" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="8" y="11">
-			<entity type="39" variant="3" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
 	<room variant="156" name="Wave (hard)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="10" weight="1.0">
 		<door exists="True" x="-1" y="3"/>
 		<door exists="True" x="-1" y="10"/>
@@ -3606,29 +3014,6 @@
 		</spawn>
 		<spawn x="8" y="12">
 			<entity type="39" variant="3" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="157" name="Wave (hard)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="10" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="1" y="11">
-			<entity type="26" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="6" y="11">
-			<entity type="51" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="11" y="11">
-			<entity type="26" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="3" y="12">
-			<entity type="26" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="9" y="12">
-			<entity type="26" variant="2" subtype="0" weight="1.0"/>
 		</spawn>
 	</room>
 	<room variant="158" name="Wave (hard)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="10" weight="1.0">
@@ -3678,32 +3063,6 @@
 		</spawn>
 		<spawn x="7" y="12">
 			<entity type="26" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="160" name="Wave (hard)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="10" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="1" y="1">
-			<entity type="219" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="6" y="1">
-			<entity type="51" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="11" y="1">
-			<entity type="219" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="1" y="12">
-			<entity type="219" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="6" y="12">
-			<entity type="51" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="11" y="12">
-			<entity type="219" variant="0" subtype="0" weight="1.0"/>
 		</spawn>
 	</room>
 	<room variant="161" name="Wave (hard)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="10" weight="1.0">
@@ -3798,63 +3157,6 @@
 			<entity type="26" variant="2" subtype="0" weight="1.0"/>
 		</spawn>
 	</room>
-	<room variant="165" name="Wave (hard)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="10" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="1" y="11">
-			<entity type="38" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="3" y="11">
-			<entity type="38" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="9" y="11">
-			<entity type="38" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="11" y="11">
-			<entity type="38" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="6" y="12">
-			<entity type="38" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="166" name="Wave (hard)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="10" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="6" y="1">
-			<entity type="283" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="3" y="11">
-			<entity type="283" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="9" y="11">
-			<entity type="283" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="167" name="Wave (hard)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="10" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="1" y="1">
-			<entity type="283" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="11" y="1">
-			<entity type="283" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="6" y="12">
-			<entity type="283" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
 	<room variant="168" name="Wave (hard)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="10" weight="1.0">
 		<door exists="True" x="-1" y="3"/>
 		<door exists="True" x="-1" y="10"/>
@@ -3899,43 +3201,6 @@
 		</spawn>
 		<spawn x="6" y="12">
 			<entity type="246" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="170" name="Wave (hard)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="10" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="6" y="10">
-			<entity type="48" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="3" y="11">
-			<entity type="86" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="9" y="11">
-			<entity type="86" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="6" y="12">
-			<entity type="86" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="171" name="Wave (hard)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="10" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="4" y="2">
-			<entity type="283" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="6" y="2">
-			<entity type="48" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="8" y="2">
-			<entity type="283" variant="0" subtype="0" weight="1.0"/>
 		</spawn>
 	</room>
 	<room variant="172" name="Wave (hard)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="10" weight="1.0">
@@ -4011,63 +3276,6 @@
 		</spawn>
 		<spawn x="11" y="12">
 			<entity type="44" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="175" name="Wave (hard)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="10" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="3" y="11">
-			<entity type="26" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="9" y="11">
-			<entity type="26" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="1" y="12">
-			<entity type="212" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="6" y="12">
-			<entity type="52" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="11" y="12">
-			<entity type="212" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="176" name="Wave (hard)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="10" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="6" y="1">
-			<entity type="52" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="6" y="12">
-			<entity type="52" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="177" name="Wave (hard)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="10" weight="1.0">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
-		<spawn x="4" y="11">
-			<entity type="55" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="6" y="11">
-			<entity type="51" variant="1" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="8" y="11">
-			<entity type="55" variant="2" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="6" y="13">
-			<entity type="55" variant="2" subtype="0" weight="1.0"/>
 		</spawn>
 	</room>
 	<room variant="178" name="Wave (hard)" type="11" subtype="0" shape="4" width="13" height="14" difficulty="10" weight="1.0">

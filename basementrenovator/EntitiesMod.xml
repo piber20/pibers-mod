@@ -71,4 +71,8 @@
     <entity Image="gfx/blank backdrop.png" Group="Force Backdrop" Kind="Desecration" Name="Force Blank Backdrop" ID="999" Variant="3331" Subtype="106" Metadata="1" />
 
     <entity Image="gfx/Hanging Keeper.png" Group="Pit Entities" Kind="Desecration" Name="Hanging Keeper (Pit)" ID="17" Subtype="131" Variant="1" EditorImage="gfx/pit.png" UsePitTiling="1" OverlayImage="gfx/Hanging Keeper.png" Metadata="1" />
+
+    <entity Image="gfx/Bleeding Deaths Head.png" Group="Monsters" Kind="Desecration" Name="Bleeding Deaths Head" ID="212" Subtype="230" Variant="1" />
+    <entity Image="gfx/Scarred Deaths Head.png" Group="Monsters" Kind="Desecration" Name="Scarred Deaths Head" ID="212" Subtype="231" Variant="1" />
+    <entity Image="gfx/Walking Death.png" Group="Monsters" Kind="Desecration" Name="Walking Death" ID="226" Subtype="231" Variant="0" />
 </data>

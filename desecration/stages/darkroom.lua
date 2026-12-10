@@ -794,8 +794,8 @@ function mod.PostWallDoorUpdate(gridEntity)
 		end
 	end
 end
-mod.AddCallback(ModCallbacks.MC_POST_GRID_ENTITY_WALL_RENDER, mod.PostWallDoorUpdate, GridEntityType.GRID_WALL)
-mod.AddCallback(ModCallbacks.MC_POST_GRID_ENTITY_DOOR_UPDATE, mod.PostWallDoorUpdate, GridEntityType.GRID_DOOR)
+--mod.AddCallback(ModCallbacks.MC_POST_GRID_ENTITY_WALL_RENDER, mod.PostWallDoorUpdate, GridEntityType.GRID_WALL)
+--mod.AddCallback(ModCallbacks.MC_POST_GRID_ENTITY_DOOR_UPDATE, mod.PostWallDoorUpdate, GridEntityType.GRID_DOOR)
 
 function mod.OnNewRoomDarkRoom()
 	local game = Game()

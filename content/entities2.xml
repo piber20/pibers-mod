@@ -36,7 +36,7 @@
 	</entity>
 
     <!-- Monsters -->
-    <entity name="Blind Bat" anm2path="803.000_blindbat_dummy.anm2"
+    <entity name="Blind Bat (Dummy)" anm2path="803.000_blindbat_dummy.anm2"
 			id="234" variant="0" subtype="230"
 			baseHP="18" stageHP="0" boss="0" champion="0" collisionDamage="1"
 			collisionMass="14" collisionRadius="13" friction="1" numGridCollisionPoints="12" shadowSize="18" gridCollision="walls"
@@ -47,14 +47,35 @@
     	<devolve id="214.0.0" weight="1" />
 	</entity>
 
-    <!-- Effects -->
-	<entity name="Effect Proxy" anm2path="blank.anm2"
-            id="533" variant="0" subtype="0"
-            baseHP="0" stageHP="0" boss="0" champion="0" collisionDamage="0"
-            collisionMass="0" collisionRadius="1" friction="1" numGridCollisionPoints="0" shadowSize="0"
-            shutdoors="false">
-		<gibs amount="0" blood="0" bone="0" eye="0" gut="0" large="0" />
+    <entity name="Bleeding Death's Head" anm2path="monsters/desecration/bleeding_deaths_head.anm2" hasFloorAlts="true"
+            id="212" variant="1" subtype="230"
+            baseHP="20" stageHP="0" boss="0" champion="0" collisionDamage="1"
+            collisionMass="20" collisionRadius="13" friction="1" numGridCollisionPoints="12" shadowSize="17" gridCollision="walls"
+            portrait="141">
+        <bestiary anim="Idle" transform="0,0,1"/>
+        <gibs amount="8" blood="0" bone="1" eye="0" gut="0" large="0"/>
 	</entity>
+
+    <entity name="Scarred Death's Head" anm2path="monsters/desecration/scarred_deaths_head.anm2" hasFloorAlts="true"
+            id="212" variant="1" subtype="231"
+            baseHP="20" stageHP="0" boss="0" champion="0" collisionDamage="1"
+            collisionMass="20" collisionRadius="13" friction="1" numGridCollisionPoints="12" shadowSize="17" gridCollision="walls"
+            portrait="141">
+        <bestiary anim="Idle" transform="0,0,1"/>
+        <gibs amount="8" blood="0" bone="1" eye="0" gut="0" large="0"/>>
+	</entity>
+
+    <entity name="Walking Death" anm2path="monsters/desecration/walking_death.anm2" hasFloorAlts="true"
+            id="226" variant="0" subtype="231"
+            baseHP="20" stageHP="0" boss="0" champion="0" collisionDamage="1"
+            collisionMass="14" collisionRadius="13" friction="1" numGridCollisionPoints="12" shadowSize="14"
+            portrait="103">
+        <bestiary anim="WalkVert" overlay="Head" transform="0,0,1"/>
+        <gibs amount="6" blood="1" bone="1" eye="0" gut="0" large="0"/>
+        <preload-snd id="167"/>
+	</entity>
+
+    <!-- Effects -->
 	<entity name="Sticky Nickel Puddle" anm2path="005.025_sticky nickel_puddle.anm2"
             id="1000" variant="3330" subtype="1"
             baseHP="0" stageHP="0" boss="0" champion="0" collisionDamage="0"

@@ -168,6 +168,7 @@ mod.VanillaEditsGreedRooms = {
 
 mod.SharedRooms = {
 	[StbType.SPECIAL_ROOMS]={StbType.SPECIAL_ROOMS},
+	[StbType.MAUSOLEUM]=mod.AntibirthSharedRooms[StbType.MAUSOLEUM]
 }
 
 function mod.OnModsLoadedRooms()

@@ -89,10 +89,6 @@ function mod.OnNewRoomSpecialRooms()
 		end
 	end
 
-	for _, entity in pairs(Isaac.FindByType(EntityType.EFFECT_PROXY, -1, -1, false, false)) do
-		game:Spawn(EntityType.ENTITY_EFFECT, entity.Variant, entity.Position, entity.Velocity, entity.SpawnerEntity, entity.SubType, entity.InitSeed)
-		entity:Remove()
-	end
 	for _, entity in pairs(Isaac.FindByType(EntityType.ENTITY_EFFECT, EffectVariant.DESECRATION_FORCEBACKDROP, -1, false, false)) do
 		if mod.ForceBackdropSubTypes[entity.SubType] then
 			room:SetBackdropType(mod.ForceBackdropSubTypes[entity.SubType], 1)

@@ -116,169 +116,173 @@ mod.AddCallback(ModCallbacks.MC_POST_NEW_ROOM, mod.OnNewRoomTeleDimension)
 
 mod.AddedFakeKnifePiece = false
 function mod.OnNewLevelTeleDimension()
-	local game = Game()
-	local isGreed = game:IsGreedMode()
-	if not isGreed then
-		if mod.AddedFakeKnifePiece then
-			for playerIndex, player in ipairs(PlayerManager.GetPlayers()) do
-				player:RemoveCollectible(CollectibleType.COLLECTIBLE_KNIFE_PIECE_1)
+	local floorSaveNoRevert = mod.SaveManager.GetFloorSave(nil, true)
+	if not floorSaveNoRevert.DidFloorGen then
+		local game = Game()
+		local isGreed = game:IsGreedMode()
+		if not isGreed then
+			if mod.AddedFakeKnifePiece then
+				for playerIndex, player in ipairs(PlayerManager.GetPlayers()) do
+					player:RemoveCollectible(CollectibleType.COLLECTIBLE_KNIFE_PIECE_1)
+				end
+				mod.AddedFakeKnifePiece = false
 			end
-			mod.AddedFakeKnifePiece = false
-		end
-		local level = game:GetLevel()
-		local stage = level:GetAbsoluteStage()
-		if stage == LevelStage.STAGE3_2 then
-			local stageType = level:GetStageType()
-			local isAscent = level:IsAscent()
-			if (stageType == StageType.STAGETYPE_REPENTANCE or stageType == StageType.STAGETYPE_REPENTANCE_B) and not isAscent then
-				local floorSaveNoRevert = mod.SaveManager.GetFloorSave(nil, true)
-				local teleRNG = RNG(level:GetDungeonPlacementSeed())
-				local teleporterRoomDesc = mod.TryForcePlaceRandomRoom(RoomType.ROOM_TELEPORTER, -1, -1, Dimension.NORMAL, teleRNG)
-				if teleporterRoomDesc then
-					local teleporterRoomGrid = teleporterRoomDesc.GridIndex
-					floorSaveNoRevert["TeleDimensionEntrance"] = teleporterRoomGrid
-					local stbType = Isaac.GetCurrentStageConfigId()
-					if MinimapAPI then
-						MinimapAPI:LoadDefaultMap()
-						MinimapAPI:updatePlayerPos()
-						MinimapAPI:UpdateExternalMap()
-						local minimapRoom = MinimapAPI:GetRoomByIdx(teleporterRoomGrid)
-						if minimapRoom then
-							if stageType == StageType.STAGETYPE_REPENTANCE_B then
-								minimapRoom.PermanentIcons = {"TeleporterRoom1Red"}
-							else
-								minimapRoom.PermanentIcons = {"TeleporterRoom1"}
-							end
-						end
-					end
-
-					local teleporterRoomDescExit = mod.TryForcePlaceRandomRoom(RoomType.ROOM_TELEPORTER_EXIT, RoomShape.ROOMSHAPE_1x1, -1, Dimension.MIRROR, teleRNG, -2)
-					if teleporterRoomDescExit then
-						local teleporterRoomGridExit = teleporterRoomDescExit.GridIndex
-						floorSaveNoRevert["TeleDimension1Start"] = teleporterRoomGridExit
-						local placedTeles = {teleporterRoomGridExit}
-						local extrateleAttempts = 0
-						while extrateleAttempts < 20 and #placedTeles < 3 do
-							local extrateleRoomDesc = mod.TryForcePlaceRandomRoom(RoomType.ROOM_TELEPORTER_EXIT, RoomShape.ROOMSHAPE_1x1, -1, Dimension.MIRROR, teleRNG, -2, -1, -1, false, placedTeles, 5, 3)
-							if extrateleRoomDesc then
-								placedTeles[#placedTeles+1] = extrateleRoomDesc.GridIndex
-								floorSaveNoRevert["TeleDimension" .. #placedTeles .. "Start"] = extrateleRoomDesc.GridIndex
-							end
-						end
-						for numTele, homeTele in ipairs(placedTeles) do
-							local avoidTeles = {}
-							for _, otherTele in ipairs(placedTeles) do
-								if homeTele ~= otherTele then
-									avoidTeles[#avoidTeles+1] = otherTele
-								end
-							end
-							local numRooms = teleRNG:RandomInt(1, 3)
-							for i=0, numRooms do
-								mod.TryForcePlaceRandomRoom(-1, RoomShape.ROOMSHAPE_1x1, -1, Dimension.MIRROR, teleRNG, nil, 10, 15, true, avoidTeles, 5, 3)
-							end
-
-							if numTele == #placedTeles then
-								local momroomDesc = mod.TryForcePlaceRandomRoom(RoomType.ROOM_TREASURE, RoomShape.ROOMSHAPE_1x1, 330, Dimension.MIRROR, teleRNG, nil, -1, -1, false, avoidTeles, 5, 3)
-								if momroomDesc then
-									floorSaveNoRevert["TeleDimension" .. numTele .. "End"] = momroomDesc.GridIndex
-								end
-							else
-								local newTeleDesc = mod.TryForcePlaceRandomRoom(RoomType.ROOM_TELEPORTER_EXIT, RoomShape.ROOMSHAPE_1x1, -1, Dimension.MIRROR, teleRNG, nil, -1, -1, false, avoidTeles, 5, 3)
-								if newTeleDesc then
-									floorSaveNoRevert["TeleDimension" .. numTele .. "End"] = newTeleDesc.GridIndex
-								end
-							end
-						end
-
-						if teleRNG:RandomFloat() < (level:GetPlanetariumChance()*2) then
-							mod.TryForcePlaceRandomRoom(RoomType.ROOM_PLANETARIUM, RoomShape.ROOMSHAPE_1x1, -1, Dimension.MIRROR, teleRNG, nil, -1, -1, false, nil, 5, 3)
-						end
-
-						local doRare = teleRNG:RandomInt(1, 20)
-						if doRare == 1 then
-							local specialRoomRare = teleRNG:RandomInt(1, 4)
-							if specialRoomRare == 1 then
-								specialRoomRare = RoomType.ROOM_ISAACS
-							elseif specialRoomRare == 2 then
-								specialRoomRare = RoomType.ROOM_BARREN
-							elseif specialRoomRare == 3 then
-								specialRoomRare = RoomType.ROOM_CHEST
-							elseif specialRoomRare == 4 then
-								specialRoomRare = RoomType.ROOM_DICE
-							end
-							mod.TryForcePlaceRandomRoom(specialRoomRare, RoomShape.ROOMSHAPE_1x1, -1, Dimension.MIRROR, teleRNG, nil, -1, -1, false, nil, 5, 3)
-						end
-
-						local specialRoom = teleRNG:RandomInt(1, 4)
-						if specialRoom == 1 then
-							specialRoom = RoomType.ROOM_SHOP
-						elseif specialRoom == 2 then
-							specialRoom = RoomType.ROOM_ARCADE
-						elseif specialRoom == 3 then
-							specialRoom = RoomType.ROOM_CURSE
-						elseif specialRoom == 4 then
-							specialRoom = RoomType.ROOM_LIBRARY
-						end
-						mod.TryForcePlaceRandomRoom(specialRoom, RoomShape.ROOMSHAPE_1x1, -1, Dimension.MIRROR, teleRNG, nil, -1, -1, false, nil, 5, 3)
-
+			local level = game:GetLevel()
+			local stage = level:GetAbsoluteStage()
+			if stage == LevelStage.STAGE3_2 then
+				local stageType = level:GetStageType()
+				local isAscent = level:IsAscent()
+				if (stageType == StageType.STAGETYPE_REPENTANCE or stageType == StageType.STAGETYPE_REPENTANCE_B) and not isAscent then
+					local teleRNG = RNG(level:GetDungeonPlacementSeed())
+					local teleporterRoomDesc = mod.TryForcePlaceRandomRoom(RoomType.ROOM_TELEPORTER, -1, -1, Dimension.NORMAL, teleRNG)
+					if teleporterRoomDesc then
+						local teleporterRoomGrid = teleporterRoomDesc.GridIndex
+						floorSaveNoRevert["TeleDimensionEntrance"] = teleporterRoomGrid
 						local stbType = Isaac.GetCurrentStageConfigId()
-						local numSecrets = 1
-						if PlayerManager.AnyoneHasTrinket(TrinketType.TRINKET_FRAGMENTED_CARD) then
-							numSecrets = numSecrets+1
+						if MinimapAPI then
+							MinimapAPI:LoadDefaultMap()
+							MinimapAPI:updatePlayerPos()
+							MinimapAPI:UpdateExternalMap()
+							local minimapRoom = MinimapAPI:GetRoomByIdx(teleporterRoomGrid)
+							if minimapRoom then
+								if stageType == StageType.STAGETYPE_REPENTANCE_B then
+									minimapRoom.PermanentIcons = {"TeleporterRoom1Red"}
+								else
+									minimapRoom.PermanentIcons = {"TeleporterRoom1"}
+								end
+							end
 						end
-						for i=1, numSecrets do
-							local secretConfig = RoomConfig.GetRandomRoom(rng:Next(), false, stbType, RoomType.ROOM_SECRET, RoomShape.NUM_ROOMSHAPES, 0, -1, 10, 15)
-							if not secretConfig then
-								secretConfig = RoomConfig.GetRandomRoom(rng:Next(), false, stbType, RoomType.ROOM_SECRET, RoomShape.NUM_ROOMSHAPES, 0, -1, 0, 15)
+
+						local teleporterRoomDescExit = mod.TryForcePlaceRandomRoom(RoomType.ROOM_TELEPORTER_EXIT, RoomShape.ROOMSHAPE_1x1, -1, Dimension.MIRROR, teleRNG, -2)
+						if teleporterRoomDescExit then
+							local teleporterRoomGridExit = teleporterRoomDescExit.GridIndex
+							floorSaveNoRevert["TeleDimension1Start"] = teleporterRoomGridExit
+							local placedTeles = {teleporterRoomGridExit}
+							local extrateleAttempts = 0
+							while extrateleAttempts < 20 and #placedTeles < 3 do
+								local extrateleRoomDesc = mod.TryForcePlaceRandomRoom(RoomType.ROOM_TELEPORTER_EXIT, RoomShape.ROOMSHAPE_1x1, -1, Dimension.MIRROR, teleRNG, -2, -1, -1, false, placedTeles, 5, 3)
+								if extrateleRoomDesc then
+									placedTeles[#placedTeles+1] = extrateleRoomDesc.GridIndex
+									floorSaveNoRevert["TeleDimension" .. #placedTeles .. "Start"] = extrateleRoomDesc.GridIndex
+								end
+							end
+							for numTele, homeTele in ipairs(placedTeles) do
+								local avoidTeles = {}
+								for _, otherTele in ipairs(placedTeles) do
+									if homeTele ~= otherTele then
+										avoidTeles[#avoidTeles+1] = otherTele
+									end
+								end
+								local numRooms = teleRNG:RandomInt(1, 3)
+								for i=0, numRooms do
+									mod.TryForcePlaceRandomRoom(-1, RoomShape.ROOMSHAPE_1x1, -1, Dimension.MIRROR, teleRNG, nil, 10, 15, true, avoidTeles, 5, 3)
+								end
+
+								if numTele == #placedTeles then
+									local momroomDesc = mod.TryForcePlaceRandomRoom(RoomType.ROOM_TREASURE, RoomShape.ROOMSHAPE_1x1, 330, Dimension.MIRROR, teleRNG, nil, -1, -1, false, avoidTeles, 5, 3)
+									if momroomDesc then
+										floorSaveNoRevert["TeleDimension" .. numTele .. "End"] = momroomDesc.GridIndex
+									end
+								else
+									local newTeleDesc = mod.TryForcePlaceRandomRoom(RoomType.ROOM_TELEPORTER_EXIT, RoomShape.ROOMSHAPE_1x1, -1, Dimension.MIRROR, teleRNG, nil, -1, -1, false, avoidTeles, 5, 3)
+									if newTeleDesc then
+										floorSaveNoRevert["TeleDimension" .. numTele .. "End"] = newTeleDesc.GridIndex
+									end
+								end
+							end
+
+							if teleRNG:RandomFloat() < (level:GetPlanetariumChance()*2) then
+								mod.TryForcePlaceRandomRoom(RoomType.ROOM_PLANETARIUM, RoomShape.ROOMSHAPE_1x1, -1, Dimension.MIRROR, teleRNG, nil, -1, -1, false, nil, 5, 3)
+							end
+
+							local doRare = teleRNG:RandomInt(1, 20)
+							if doRare == 1 then
+								local specialRoomRare = teleRNG:RandomInt(1, 4)
+								if specialRoomRare == 1 then
+									specialRoomRare = RoomType.ROOM_ISAACS
+								elseif specialRoomRare == 2 then
+									specialRoomRare = RoomType.ROOM_BARREN
+								elseif specialRoomRare == 3 then
+									specialRoomRare = RoomType.ROOM_CHEST
+								elseif specialRoomRare == 4 then
+									specialRoomRare = RoomType.ROOM_DICE
+								end
+								mod.TryForcePlaceRandomRoom(specialRoomRare, RoomShape.ROOMSHAPE_1x1, -1, Dimension.MIRROR, teleRNG, nil, -1, -1, false, nil, 5, 3)
+							end
+
+							local specialRoom = teleRNG:RandomInt(1, 4)
+							if specialRoom == 1 then
+								specialRoom = RoomType.ROOM_SHOP
+							elseif specialRoom == 2 then
+								specialRoom = RoomType.ROOM_ARCADE
+							elseif specialRoom == 3 then
+								specialRoom = RoomType.ROOM_CURSE
+							elseif specialRoom == 4 then
+								specialRoom = RoomType.ROOM_LIBRARY
+							end
+							mod.TryForcePlaceRandomRoom(specialRoom, RoomShape.ROOMSHAPE_1x1, -1, Dimension.MIRROR, teleRNG, nil, -1, -1, false, nil, 5, 3)
+
+							local stbType = Isaac.GetCurrentStageConfigId()
+							local numSecrets = 1
+							if PlayerManager.AnyoneHasTrinket(TrinketType.TRINKET_FRAGMENTED_CARD) then
+								numSecrets = numSecrets+1
+							end
+							for i=1, numSecrets do
+								local secretConfig = RoomConfig.GetRandomRoom(rng:Next(), false, stbType, RoomType.ROOM_SECRET, RoomShape.NUM_ROOMSHAPES, 0, -1, 10, 15)
 								if not secretConfig then
-									secretConfig = RoomConfig.GetRandomRoom(rng:Next(), false, StbType.SPECIAL_ROOMS, RoomType.ROOM_SECRET, RoomShape.NUM_ROOMSHAPES, 0, -1, 10, 15)
+									secretConfig = RoomConfig.GetRandomRoom(rng:Next(), false, stbType, RoomType.ROOM_SECRET, RoomShape.NUM_ROOMSHAPES, 0, -1, 0, 15)
 									if not secretConfig then
-										secretConfig = RoomConfig.GetRandomRoom(rng:Next(), false, StbType.SPECIAL_ROOMS, RoomType.ROOM_SECRET, RoomShape.NUM_ROOMSHAPES, 0, -1, 0, 15)
+										secretConfig = RoomConfig.GetRandomRoom(rng:Next(), false, StbType.SPECIAL_ROOMS, RoomType.ROOM_SECRET, RoomShape.NUM_ROOMSHAPES, 0, -1, 10, 15)
+										if not secretConfig then
+											secretConfig = RoomConfig.GetRandomRoom(rng:Next(), false, StbType.SPECIAL_ROOMS, RoomType.ROOM_SECRET, RoomShape.NUM_ROOMSHAPES, 0, -1, 0, 15)
+										end
 									end
 								end
-							end
 
-							local validSecretGrids = level:FindValidRoomPlacementLocations(secretConfig, Dimension.MIRROR, true, true)
-							local validSecretGrids1 = {}
-							local validSecretGrids2 = {}
-							local validSecretGrids3 = {}
-							local validSecretGrids4 = {}
-							for _,placementindex in ipairs(validSecretGrids) do
-								local neighbors = level:GetNeighboringRooms(placementindex, secretConfig.Shape, Dimension.MIRROR)
-								local numNeighbors = 0
-								for doorslot,neighborDesc in pairs(neighbors) do
-									local roomType = neighborDesc.Data.Type
-									if roomType == RoomType.ROOM_SECRET or roomType == RoomType.ROOM_SUPERSECRET or roomType == RoomType.ROOM_ULTRASECRET or roomType == RoomType.ROOM_BOSS then
-										numNeighbors = 0
-										break
+								local validSecretGrids = level:FindValidRoomPlacementLocations(secretConfig, Dimension.MIRROR, true, true)
+								local validSecretGrids1 = {}
+								local validSecretGrids2 = {}
+								local validSecretGrids3 = {}
+								local validSecretGrids4 = {}
+								for _,placementindex in ipairs(validSecretGrids) do
+									local neighbors = level:GetNeighboringRooms(placementindex, secretConfig.Shape, Dimension.MIRROR)
+									local numNeighbors = 0
+									for doorslot,neighborDesc in pairs(neighbors) do
+										local roomType = neighborDesc.Data.Type
+										if roomType == RoomType.ROOM_SECRET or roomType == RoomType.ROOM_SUPERSECRET or roomType == RoomType.ROOM_ULTRASECRET or roomType == RoomType.ROOM_BOSS then
+											numNeighbors = 0
+											break
+										end
+										numNeighbors = numNeighbors+1
 									end
-									numNeighbors = numNeighbors+1
+									if numNeighbors >= 4 then
+										validSecretGrids4[#validSecretGrids4+1] = placementindex
+									elseif numNeighbors >= 3 then
+										validSecretGrids3[#validSecretGrids3+1] = placementindex
+									elseif numNeighbors >= 2 then
+										validSecretGrids2[#validSecretGrids2+1] = placementindex
+									elseif numNeighbors >= 1 then
+										validSecretGrids1[#validSecretGrids1+1] = placementindex
+									end
 								end
-								if numNeighbors >= 4 then
-									validSecretGrids4[#validSecretGrids4+1] = placementindex
-								elseif numNeighbors >= 3 then
-									validSecretGrids3[#validSecretGrids3+1] = placementindex
-								elseif numNeighbors >= 2 then
-									validSecretGrids2[#validSecretGrids2+1] = placementindex
-								elseif numNeighbors >= 1 then
-									validSecretGrids1[#validSecretGrids1+1] = placementindex
-								end
-							end
 
-							local secretGrid = nil
-							if #validSecretGrids4 > 0 then
-								secretGrid = validSecretGrids4[rng:RandomInt(1, #validSecretGrids4)]
-							elseif #validSecretGrids3 > 0 then
-								secretGrid = validSecretGrids3[rng:RandomInt(1, #validSecretGrids3)]
-							elseif #validSecretGrids2 > 0 then
-								secretGrid = validSecretGrids2[rng:RandomInt(1, #validSecretGrids2)]
-							elseif #validSecretGrids1 > 0 then
-								secretGrid = validSecretGrids1[rng:RandomInt(1, #validSecretGrids1)]
-							end
-							if secretGrid then
-								level:TryPlaceRoom(secretConfig, secretGrid, Dimension.MIRROR, rng:Next(), true, true, false)
+								local secretGrid = nil
+								if #validSecretGrids4 > 0 then
+									secretGrid = validSecretGrids4[rng:RandomInt(1, #validSecretGrids4)]
+								elseif #validSecretGrids3 > 0 then
+									secretGrid = validSecretGrids3[rng:RandomInt(1, #validSecretGrids3)]
+								elseif #validSecretGrids2 > 0 then
+									secretGrid = validSecretGrids2[rng:RandomInt(1, #validSecretGrids2)]
+								elseif #validSecretGrids1 > 0 then
+									secretGrid = validSecretGrids1[rng:RandomInt(1, #validSecretGrids1)]
+								end
+								if secretGrid then
+									level:TryPlaceRoom(secretConfig, secretGrid, Dimension.MIRROR, rng:Next(), true, true, false)
+								end
 							end
 						end
+
+						floorSaveNoRevert.DidFloorGen = true
 					end
 				end
 			end

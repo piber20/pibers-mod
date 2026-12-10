@@ -959,28 +959,11 @@
 		<door exists="True" x="6" y="14"/>
 		<door exists="True" x="13" y="3"/>
 		<door exists="True" x="13" y="10"/>
-		<spawn x="4" y="4">
-			<entity type="86" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="6" y="4">
-			<entity type="50" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-		<spawn x="8" y="4">
-			<entity type="86" variant="0" subtype="0" weight="1.0"/>
-		</spawn>
-	</room>
-	<room variant="35257" name="boss_wave (easy)" type="5" subtype="0" shape="4" width="13" height="14" difficulty="10" weight="0.25">
-		<door exists="True" x="-1" y="3"/>
-		<door exists="True" x="-1" y="10"/>
-		<door exists="True" x="6" y="-1"/>
-		<door exists="True" x="6" y="14"/>
-		<door exists="True" x="13" y="3"/>
-		<door exists="True" x="13" y="10"/>
 		<spawn x="6" y="5">
 			<entity type="51" variant="0" subtype="0" weight="1.0"/>
 		</spawn>
 	</room>
-	<room variant="35258" name="boss_wave (easy)" type="5" subtype="0" shape="4" width="13" height="14" difficulty="10" weight="0.25">
+	<room variant="35257" name="boss_wave (easy)" type="5" subtype="0" shape="4" width="13" height="14" difficulty="10" weight="0.25">
 		<door exists="True" x="-1" y="3"/>
 		<door exists="True" x="-1" y="10"/>
 		<door exists="True" x="6" y="-1"/>

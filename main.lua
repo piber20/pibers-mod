@@ -53,14 +53,6 @@ Desecration.Name = modname
 Desecration.SaveManager = include("desecration.libs.save_manager")
 Desecration.SaveManager.Init(Desecration.Mod)
 
-Desecration.xml2lua = require("desecration.libs.xml2lua")
-
-Desecration.itempools = require("desecration.libs.xmlhandler.tree")
-Desecration.itempoolsparser = Desecration.xml2lua.parser(Desecration.itempools)
-Desecration.itempoolsparser:parse(include("desecration.libs.xmls.itempools"))
-Desecration.itempoolsparser:parse(include("desecration.libs.xmls.itempoolsdesecration"))
-Desecration.itempoolsparser:parse(include("desecration.libs.xmls.itempoolsrestoredcollection"))
-
 Options.MouseControl = true
 
 include("desecration.enums")
@@ -74,6 +66,8 @@ include("desecration.menus.options")
 include("desecration.modes.optionalhardmode")
 include("desecration.modes.greedmode")
 
+include("desecration.mechanics.weirdness")
+
 include("desecration.stages.cathedral")
 include("desecration.stages.darkroom")
 include("desecration.stages.home")
@@ -83,7 +77,7 @@ include("desecration.stages.void")
 
 include("desecration.rooms.specialrooms")
 include("desecration.rooms.grids")
-include("desecration.rooms.shading")
+include("desecration.rooms.fakewalls")
 
 include("desecration.items.data")
 include("desecration.items.itempools")
@@ -98,6 +92,7 @@ include("desecration.items.pickups")
 
 include("desecration.npcs.vanillamonsters")
 include("desecration.npcs.vanillabosses")
+include("desecration.npcs.monsters")
 
 include("desecration.xml")
 include("desecration.rooms")

@@ -4,12 +4,12 @@
 	<rune name="Isaz" hud="Isaz" type="rune" pickup="3"
 		  description="Ice"
 		  mimiccharge="3"
-		  collectionsprite="death items cards pibersmod" collectionframe="14"
+		  collectionsprite="death items cards desecration" collectionframe="14"
 	/>
 	<rune name="Wunjo" hud="Wunjo" type="rune" pickup="4"
 		  description="Joy"
 		  mimiccharge="6"
-		  collectionsprite="death items cards pibersmod" collectionframe="15"
+		  collectionsprite="death items cards desecration" collectionframe="15"
 	/>
 
 </pocketitems>

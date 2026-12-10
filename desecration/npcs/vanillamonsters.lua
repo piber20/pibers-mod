@@ -368,7 +368,7 @@ end
 mod.AddCallback(ModCallbacks.MC_NPC_UPDATE, mod.onEmbryoUpdate, EntityType.ENTITY_EMBRYO)
 
 function mod.onDeathsHeadUpdate(npc)
-	if npc.Variant == 1 then
+	if npc.Variant == 1 and npc.SubType == 0 then
 		if npc.State == NpcState.STATE_MOVE and npc.FrameCount % 5 == 1 then
 			Isaac.Spawn(EntityType.ENTITY_EFFECT, EffectVariant.CREEP_BLACK, 0, npc.Position+npc.Velocity, Vector.Zero, npc)
 		end
