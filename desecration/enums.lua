@@ -63,6 +63,8 @@ CollectibleType.LAST_COLLECTIBLE_DESECRATION = CollectibleType.MYSTICAL_EGG
 
 TrinketType = TrinketType or {}
 TrinketType.ORTHODOX_CROSS = Isaac.GetTrinketIdByName("Orthodox Cross")
+TrinketType.FIRST_TRINKET_DESECRATION = TrinketType.ORTHODOX_CROSS
+TrinketType.LAST_TRINKET_DESECRATION = TrinketType.ORTHODOX_CROSS
 
 ItemPoolType = ItemPoolType or {}
 ItemPoolType.VAULT = ItemPoolType.POOL_GOLDEN_CHEST
