@@ -119,3 +119,53 @@ function mod.CheckPickupRestock()
 end
 mod.AddCallback(ModCallbacks.MC_POST_UPDATE, mod.CheckPickupRestock)
 mod.AddCallback(ModCallbacks.MC_POST_NEW_ROOM, mod.CheckPickupRestock)
+
+function mod.OnUseIsaz(cardID, player, useFlags)
+	for _,entity in ipairs(Isaac.GetRoomEntities()) do
+		if entity:IsActiveEnemy(false) and entity:IsVulnerableEnemy() then
+			entity:AddIce(EntityRef(player), player:GetCardRNG(cardID):RandomInt(5,10))
+		end
+	end
+end
+mod.AddCallback(ModCallbacks.MC_USE_CARD, mod.OnUseIsaz, Card.RUNE_ISAZ)
+
+function mod.OnUseWunjo(cardID, player, useFlags)
+	player:UseActiveItem(CollectibleType.COLLECTIBLE_PRAYER_CARD, UseFlag.USE_NOANIM)
+end
+mod.AddCallback(ModCallbacks.MC_USE_CARD, mod.OnUseWunjo, Card.RUNE_WUNJO)
+
+mod.AllowedBabySpawns = {}
+for i=0, 58 do
+	mod.AllowedBabySpawns[#mod.AllowedBabySpawns+1] = i
+end
+for i=64, 69 do
+	mod.AllowedBabySpawns[#mod.AllowedBabySpawns+1] = i
+end
+function mod.OnUseRainbowEgg(cardID, player, useFlags)
+	PlayerManager.SpawnSelectedBaby(mod.AllowedBabySpawns[rng:RandomInt(1, #mod.AllowedBabySpawns)], player.ControllerIndex)
+	return true
+end
+mod.AddCallback(ModCallbacks.MC_USE_CARD, mod.OnUseRainbowEgg, Card.EGG_RAINBOW)
+
+function mod.OnBabyPlayerUpdate(player)
+	if not player.Parent then
+		for _, otherplayer in ipairs(PlayerManager.GetPlayers()) do
+			if player.ControllerIndex == otherplayer.ControllerIndex and otherplayer.Variant == 0 then
+				player.Parent = otherplayer
+				Game():GetHUD():AssignPlayerHUDs()
+				break
+			end
+		end
+	end
+end
+mod.AddCallback(ModCallbacks.MC_POST_PLAYER_UPDATE, mod.OnBabyPlayerUpdate, 1)
+
+function mod.OnBabyDeath(player)
+	if player.Variant == 1 and player.Parent then
+		local hearts = player:GetMaxHearts()
+		if hearts > 0 then
+			player.Parent:ToPlayer():AddMaxHearts(hearts)
+		end
+	end
+end
+mod.AddCallback(ModCallbacks.MC_PRE_TRIGGER_PLAYER_DEATH, mod.OnBabyDeath)

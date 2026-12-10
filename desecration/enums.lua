@@ -57,9 +57,8 @@ CollectibleType.KEY_PIECE_COMPLETE = Isaac.GetItemIdByName("The Key")
 CollectibleType.KNIFE_PIECE_COMPLETE = Isaac.GetItemIdByName("The Knife")
 CollectibleType.COUNTERFEIT_DOLLAR = Isaac.GetItemIdByName("Counterfeit Dollar")
 CollectibleType.BIRTHDAY_CAKE = Isaac.GetItemIdByName("Birthday Cake")
-CollectibleType.MYSTICAL_EGG = Isaac.GetItemIdByName("Mystical Egg")
 CollectibleType.FIRST_COLLECTIBLE_DESECRATION = CollectibleType.MIXED_VEGGIES
-CollectibleType.LAST_COLLECTIBLE_DESECRATION = CollectibleType.MYSTICAL_EGG
+CollectibleType.LAST_COLLECTIBLE_DESECRATION = CollectibleType.BIRTHDAY_CAKE
 
 TrinketType = TrinketType or {}
 TrinketType.ORTHODOX_CROSS = Isaac.GetTrinketIdByName("Orthodox Cross")
@@ -110,6 +109,7 @@ NullItemID.MAGGYS_HAIR_HAT = Isaac.GetNullItemIdByName("maggys hair for hats")
 Card = Card or {}
 Card.RUNE_ISAZ = Isaac.GetCardIdByName("Isaz")
 Card.RUNE_WUNJO = Isaac.GetCardIdByName("Wunjo")
+Card.EGG_RAINBOW = Isaac.GetCardIdByName("Rainbow Egg")
 
 CostumeID = CostumeID or {}
 CostumeID.PENTAGRAM_HORNS = Isaac.GetCostumeIdByPath("gfx/characters/051_Pentagram_Horns.anm2")

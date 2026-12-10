@@ -116,6 +116,7 @@ mod.CollectionPageIconOverrideCard[Card.RUNE_ALGIZ] = {mod.CollectionPageCardCus
 mod.CollectionPageDescriptionOverridePill = {}
 mod.CollectionPageDescriptionOverridePill[PillEffect.PILLEFFECT_EXPERIMENTAL] = "One stat up, one stat down"
 mod.CollectionPageSortPriority = {}
+mod.CollectionPageSortPriority.HIDDEN = -1
 mod.CollectionPageSortPriority.CLASSIC_BEFORE = 8
 mod.CollectionPageSortPriority.CLASSIC = 10
 mod.CollectionPageSortPriority.CLASSIC_1 = 12
@@ -139,7 +140,9 @@ mod.CollectionPageSortPriority.COMMUNITY_REMIX_8 = 56
 mod.CollectionPageSortPriority.COMMUNITY_REMIX_9 = 58
 mod.CollectionPageSortPriority.COMMUNITY_REMIX_10 = 60
 mod.CollectionPageSortPriority.COMMUNITY_REMIX_11 = 62
-mod.CollectionPageSortPriority.ANTIBIRTH_BEFORE = 68
+mod.CollectionPageSortPriority.COMMUNITY_REMIX_12 = 64
+mod.CollectionPageSortPriority.COMMUNITY_REMIX_13 = 66
+mod.CollectionPageSortPriority.COMMUNITY_REMIX_14 = 68
 mod.CollectionPageSortPriority.ANTIBIRTH = 70
 mod.CollectionPageSortPriority.ANTIBIRTH_1 = 72
 mod.CollectionPageSortPriority.ANTIBIRTH_2 = 74
@@ -265,7 +268,6 @@ function mod.GenerateCollectionMenuData()
 					priority = mod.CollectionPageSortPriority.COMMUNITY_REMIX_7
 
 				elseif id == CollectibleType.COLLECTIBLE_BAR_OF_SOAP then
-					-- id == cool bean
 					priority = mod.CollectionPageSortPriority.COMMUNITY_REMIX_8
 
 				elseif id == CollectibleType.COLLECTIBLE_EYE_SORE
@@ -303,14 +305,6 @@ function mod.GenerateCollectionMenuData()
 			elseif id >= CollectibleType.FIRST_COLLECTIBLE_DESECRATION and id <= CollectibleType.LAST_COLLECTIBLE_DESECRATION then
 				priority = mod.CollectionPageSortPriority.DESECRATION
 
-				if id == CollectibleType.KEY_PIECE_COMPLETE then
-					priority = mod.CollectionPageSortPriority.REBIRTH
-				elseif id == CollectibleType.KNIFE_PIECE_COMPLETE then
-					priority = mod.CollectionPageSortPriority.ANTIBIRTH_5
-				elseif id == CollectibleType.COUNTERFEIT_DOLLAR then
-					priority = mod.CollectionPageSortPriority.COMMUNITY_REMIX_1
-				end
-
 			else --mods
 
 				if item.Name == "​Max's Head" or item.Name == "Max's Head" then
@@ -321,6 +315,7 @@ function mod.GenerateCollectionMenuData()
 							mod.CollectionPageSortItem[mod.CollectionPageSortPriority.REBIRTH_BEFORE] = mod.CollectionPageSortItem[mod.CollectionPageSortPriority.REBIRTH_BEFORE] or {}
 							mod.CollectionPageSortItem[mod.CollectionPageSortPriority.REBIRTH_BEFORE][#mod.CollectionPageSortItem[mod.CollectionPageSortPriority.REBIRTH_BEFORE]+1] = CollectibleType.COLLECTIBLE_CRICKETS_HEAD
 							priority = -1
+							break
 						end
 					end
 				elseif item.Name == "​Pumpkin Mask" or item.Name == "Pumpkin Mask" then
@@ -342,6 +337,52 @@ function mod.GenerateCollectionMenuData()
 					priority = mod.CollectionPageSortPriority.COMMUNITY_REMIX_6
 				elseif item.Name == "​Book of Despair" or item.Name == "Book of Despair" then
 					priority = mod.CollectionPageSortPriority.COMMUNITY_REMIX_7
+				elseif item.Name == "​Cool Bean" or item.Name == "Cool Bean" then
+					priority = mod.CollectionPageSortPriority.COMMUNITY_REMIX_8
+				elseif item.Name == "​Max's Paw" or item.Name == "Max's Paw" then
+					priority = mod.CollectionPageSortPriority.COMMUNITY_REMIX_11
+					for otherindex, otherid in ipairs(mod.CollectionPageSortItem[mod.CollectionPageSortPriority.COMMUNITY_REMIX_11]) do
+						local otheritem = itemConfig:GetCollectible(otherid)
+						if otheritem and (otheritem.Name == "​Cricket's Paw" or otheritem.Name == "Cricket's Paw") then
+							mod.CollectionPageSortItem[mod.CollectionPageSortPriority.COMMUNITY_REMIX_11][otherindex] = id
+							mod.CollectionPageSortItem[mod.CollectionPageSortPriority.COMMUNITY_REMIX_14] = mod.CollectionPageSortItem[mod.CollectionPageSortPriority.COMMUNITY_REMIX_14] or {}
+							mod.CollectionPageSortItem[mod.CollectionPageSortPriority.COMMUNITY_REMIX_14][#mod.CollectionPageSortItem[mod.CollectionPageSortPriority.COMMUNITY_REMIX_14]+1] = otherid
+							priority = mod.CollectionPageSortPriority.HIDDEN
+							break
+						end
+					end
+				elseif item.Name == "​Max's Tail" or item.Name == "Max's Tail" then
+					priority = mod.CollectionPageSortPriority.COMMUNITY_REMIX_12
+					for otherindex, otherid in ipairs(mod.CollectionPageSortItem[mod.CollectionPageSortPriority.COMMUNITY_REMIX_12]) do
+						local otheritem = itemConfig:GetCollectible(otherid)
+						if otheritem and (otheritem.Name == "​Cricket's Tail" or otheritem.Name == "Cricket's Tail") then
+							mod.CollectionPageSortItem[mod.CollectionPageSortPriority.COMMUNITY_REMIX_12][otherindex] = id
+							mod.CollectionPageSortItem[mod.CollectionPageSortPriority.COMMUNITY_REMIX_14] = mod.CollectionPageSortItem[mod.CollectionPageSortPriority.COMMUNITY_REMIX_14] or {}
+							mod.CollectionPageSortItem[mod.CollectionPageSortPriority.COMMUNITY_REMIX_14][#mod.CollectionPageSortItem[mod.CollectionPageSortPriority.COMMUNITY_REMIX_14]+1] = otherid
+							priority = mod.CollectionPageSortPriority.HIDDEN
+							break
+						end
+					end
+				elseif item.Name == "​The Apple" or item.Name == "The Apple" or item.Name == "Adam's Apple" then
+					priority = mod.CollectionPageSortPriority.COMMUNITY_REMIX_13
+				elseif item.Name == "​Cricket's Paw" or item.Name == "Cricket's Paw" then
+					priority = mod.CollectionPageSortPriority.COMMUNITY_REMIX_11
+					for otherindex, otherid in ipairs(mod.CollectionPageSortItem[mod.CollectionPageSortPriority.COMMUNITY_REMIX_11]) do
+						local otheritem = itemConfig:GetCollectible(otherid)
+						if otheritem and (otheritem.Name == "​Max's Paw" or otheritem.Name == "Max's Paw") then
+							priority = mod.CollectionPageSortPriority.COMMUNITY_REMIX_14
+							break
+						end
+					end
+				elseif item.Name == "​Cricket's Tail" or item.Name == "Cricket's Tail" then
+					priority = mod.CollectionPageSortPriority.COMMUNITY_REMIX_12
+					for otherindex, otherid in ipairs(mod.CollectionPageSortItem[mod.CollectionPageSortPriority.COMMUNITY_REMIX_12]) do
+						local otheritem = itemConfig:GetCollectible(otherid)
+						if otheritem and (otheritem.Name == "​Max's Tail" or otheritem.Name == "Max's Tail") then
+							priority = mod.CollectionPageSortPriority.COMMUNITY_REMIX_14
+							break
+						end
+					end
 
 				elseif item.Name == "​Menorah" or item.Name == "Menorah" then
 					priority = mod.CollectionPageSortPriority.ANTIBIRTH_1
@@ -376,6 +417,15 @@ function mod.GenerateCollectionMenuData()
 					priority = mod.CollectionPageSortPriority.REPENTANCE_4
 				end
 
+			end
+
+			local xmldata = XMLData.GetEntryByName(XMLNode.ITEM, item.Name)
+			if xmldata and xmldata.collectionsort then
+				if tonumber(xmldata.collectionsort) then
+					priority = tonumber(xmldata.collectionsort)
+				elseif mod.CollectionPageSortPriority[string.upper(xmldata.collectionsort)] then
+					priority = mod.CollectionPageSortPriority[string.upper(xmldata.collectionsort)]
+				end
 			end
 
 			if priority >= 0 then
@@ -451,6 +501,15 @@ function mod.GenerateCollectionMenuData()
 
 			end
 
+			local xmldata = XMLData.GetEntryByName(XMLNode.TRINKET, trinket.Name)
+			if xmldata and xmldata.collectionsort then
+				if tonumber(xmldata.collectionsort) then
+					priority = tonumber(xmldata.collectionsort)
+				elseif mod.CollectionPageSortPriority[string.upper(xmldata.collectionsort)] then
+					priority = mod.CollectionPageSortPriority[string.upper(xmldata.collectionsort)]
+				end
+			end
+
 			mod.CollectionPageSortTrinket[priority] = mod.CollectionPageSortTrinket[priority] or {}
 			mod.CollectionPageSortTrinket[priority][#mod.CollectionPageSortTrinket[priority]+1] = id
 			mod.CollectionPageValidTrinkets[#mod.CollectionPageValidTrinkets+1] = id
@@ -505,6 +564,15 @@ function mod.GenerateCollectionMenuData()
 				priority = mod.CollectionPageSortPriority.REPENTANCE
 			end
 
+			local xmldata = XMLData.GetEntryByName(XMLNode.CARD, card.Name)
+			if xmldata and xmldata.collectionsort then
+				if tonumber(xmldata.collectionsort) then
+					priority = tonumber(xmldata.collectionsort)
+				elseif mod.CollectionPageSortPriority[string.upper(xmldata.collectionsort)] then
+					priority = mod.CollectionPageSortPriority[string.upper(xmldata.collectionsort)]
+				end
+			end
+
 			mod.CollectionPageSortCard[priority] = mod.CollectionPageSortCard[priority] or {}
 			mod.CollectionPageSortCard[priority][#mod.CollectionPageSortCard[priority]+1] = id
 			mod.CollectionPageValidCards[#mod.CollectionPageValidCards+1] = id
@@ -555,6 +623,15 @@ function mod.GenerateCollectionMenuData()
 
 			elseif id < PillEffect.NUM_PILL_EFFECTS then
 				priority = mod.CollectionPageSortPriority.ANTIBIRTH
+			end
+
+			local xmldata = XMLData.GetEntryByName(XMLNode.PILL, pill.Name)
+			if xmldata and xmldata.collectionsort then
+				if tonumber(xmldata.collectionsort) then
+					priority = tonumber(xmldata.collectionsort)
+				elseif mod.CollectionPageSortPriority[string.upper(xmldata.collectionsort)] then
+					priority = mod.CollectionPageSortPriority[string.upper(xmldata.collectionsort)]
+				end
 			end
 
 			mod.CollectionPageSortPill[priority] = mod.CollectionPageSortPill[priority] or {}

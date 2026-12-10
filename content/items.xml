@@ -14,15 +14,18 @@
 	<passive id="2" name="The Key" quality="0" craftquality="-1" gfx="desecration_key.png"
 			 description="???"
 			 tags="offensive lazarusshared noeden nocantrip quest"
+			 collectionsort="rebirth"
 	/>
 	<passive id="3" name="The Knife" quality="0" craftquality="-1" gfx="desecration_knife.png"
 			 description="???"
 			 tags="offensive lazarusshared noeden nocantrip quest"
+			 collectionsort="antibirth_5"
 	/>
 	<passive id="4" name="Counterfeit Dollar" quality="2" gfx="desecration_counterfietdollar.png"
 			 description="DMG up + Temporary money!"
 			 damage="0.2" luck="-1" coins="100"
 			 tags="nogreed offensive"
+			 collectionsort="community_remix_1"
 	/>
 	<passive id="5" name="Birthday Cake" quality="2" gfx="desecration_birthdaycake.png" hasaltgfx="true"
 			 description="HP + Tears up"
@@ -30,16 +33,12 @@
 			 tags="nolostbr"
 			 extraCostume="desecration_birthdaycake_candle"
 	/>
-	<active  id="6" name="Mystical Egg" quality="3" gfx="desecration_egg_temp.png"
-			 description="Special babies!"
-			 maxcharges="3"
-	/>
 
 	<!-- Trinkets -->
 	<trinket id="0" name="Orthodox Cross" gfx="desecration_orthodoxcross.png"
 			 description="Rewards faith"
 			 customtags="angelpool"
-			 collectionsprite="death items trinkets desecration" collectionframe="0"
+			 collectionsprite="death items trinkets desecration" collectionframe="0" collectionsort="community_remix_1"
 	/>
 
 	<!-- Null Items -->

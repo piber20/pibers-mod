@@ -87,7 +87,6 @@ include("desecration.items.vanillaitems")
 include("desecration.items.vanillapickups")
 include("desecration.items.vanillaslots")
 include("desecration.items.items")
-include("desecration.items.runes")
 include("desecration.items.pickups")
 
 include("desecration.npcs.vanillamonsters")

@@ -111,43 +111,6 @@ function mod.PostAddCollectibleVeggies(collectibleID, charge, firstTime, slot, v
 end
 mod.AddCallback(ModCallbacks.MC_POST_ADD_COLLECTIBLE, mod.PostAddCollectibleVeggies)
 
-mod.AllowedBabySpawns = {}
-for i=0, 58 do
-	mod.AllowedBabySpawns[#mod.AllowedBabySpawns+1] = i
-end
-for i=64, 69 do
-	mod.AllowedBabySpawns[#mod.AllowedBabySpawns+1] = i
-end
-local tryaltmethod = false
-function mod.OnUseMysticalEgg(itemID, rng, player, flags, slot, customvardata)
-	PlayerManager.SpawnSelectedBaby(mod.AllowedBabySpawns[rng:RandomInt(1, #mod.AllowedBabySpawns)], player.ControllerIndex)
-	return true
-end
-mod.AddCallback(ModCallbacks.MC_USE_ITEM, mod.OnUseMysticalEgg, CollectibleType.MYSTICAL_EGG)
-
-function mod.OnBabyPlayerUpdate(player)
-	if not player.Parent then
-		for _, otherplayer in ipairs(PlayerManager.GetPlayers()) do
-			if player.ControllerIndex == otherplayer.ControllerIndex and otherplayer.Variant == 0 then
-				player.Parent = otherplayer
-				Game():GetHUD():AssignPlayerHUDs()
-				break
-			end
-		end
-	end
-end
-mod.AddCallback(ModCallbacks.MC_POST_PLAYER_UPDATE, mod.OnBabyPlayerUpdate, 1)
-
-function mod.OnBabyDeath(player)
-	if player.Variant == 1 and player.Parent then
-		local hearts = player:GetMaxHearts()
-		if hearts > 0 then
-			player.Parent:ToPlayer():AddMaxHearts(hearts)
-		end
-	end
-end
-mod.AddCallback(ModCallbacks.MC_PRE_TRIGGER_PLAYER_DEATH, mod.OnBabyDeath)
-
 mod.FaithUpItems = {}
 mod.FaithUpItems[CollectibleType.COLLECTIBLE_ROSARY] = true
 mod.FaithUpItems[CollectibleType.COLLECTIBLE_JAR_OF_WISPS] = true

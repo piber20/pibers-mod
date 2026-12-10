@@ -11,5 +11,9 @@
 		  mimiccharge="6"
 		  collectionsprite="death items cards desecration" collectionframe="15"
 	/>
+	<card name="Rainbow Egg" hud="Rainbow Egg" type="object" pickup="233"
+		  description="???"
+		  mimiccharge="3"
+	/>
 
 </pocketitems>
