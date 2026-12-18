@@ -7,6 +7,7 @@ mod.DarkroomSpriteEdge:Play("Edge")
 mod.DarkroomSpriteFloor = Sprite("gfx/backdrop/12_darkroom_floor.anm2", true)
 mod.DarkroomSpriteFloor:Play("Floor")
 
+--this is a mess ill change this later
 mod.DarkroomFrames = {}
 mod.DarkroomFrames[16] = 0
 mod.DarkroomFrames[17] = 1

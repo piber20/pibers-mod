@@ -76,8 +76,8 @@ function mod.OnNewRoomSpecialRooms()
 		room:SetBackdropType(BackdropType.BABY_SHOP, 1)
 	end
 
-	local stage = level:GetStage()
-	if stage == LevelStage.STAGE4_1 or stage == LevelStage.STAGE4_2 or stage == LevelStage.STAGE4_3 then
+	local stage = level:GetAbsoluteStage()
+	if stage == LevelStage.STAGE4_1 or stage == LevelStage.STAGE4_2 or stage == LevelStage.STAGE4_3 or roomConfigRoom.StageID == StbType.WOMB or roomConfigRoom.StageID == StbType.UTERO or roomConfigRoom.StageID == StbType.SCARRED_WOMB or roomConfigRoom.StageID == StbType.BLUE_WOMB or roomConfigRoom.StageID == StbType.CORPSE then
 		if backdropType == BackdropType.SHEOL then
 			room:SetBackdropType(BackdropType.WOMB_CHALLENGE, 1)
 		end

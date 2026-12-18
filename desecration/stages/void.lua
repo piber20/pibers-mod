@@ -23,6 +23,8 @@ function mod.OnNewLevelVoid()
 				local bossroom = nil
 				local secretConfig = nil
 				local secretConfig2 = nil
+				local supersecretConfig = nil
+				local ultrasecretConfig = nil
 				for i=0, rooms.Size-1 do
 					local roomDesc = rooms:Get(i)
 					local roomData = roomDesc.Data
@@ -38,10 +40,16 @@ function mod.OnNewLevelVoid()
 						else
 							secretConfig2 = roomData
 						end
-					elseif roomData.Difficulty >= 20 then
-						dif20rooms[#dif20rooms+1] = roomData
-					elseif roomData.Difficulty >= 15 then --intentially making this >= 15 and not == 15, for void exclusive easier rooms at 19 or less
-						dif15rooms[#dif15rooms+1] = roomData
+					elseif roomData.Type == RoomType.ROOM_SUPERSECRET then
+						supersecretConfig = roomData
+					elseif roomData.Type == RoomType.ROOM_ULTRASECRET then
+						ultrasecretConfig = roomData
+					elseif roomData.Type == RoomType.ROOM_DEFAULT then
+						if roomData.Difficulty >= 20 then
+							dif20rooms[#dif20rooms+1] = roomData
+						elseif roomData.Difficulty >= 15 then --intentially making this >= 15 and not == 15, for void exclusive easier rooms at 19 or less
+							dif15rooms[#dif15rooms+1] = roomData
+						end
 					end
 				end
 
@@ -112,6 +120,7 @@ function mod.OnNewLevelVoid()
 					level:TryPlaceRoom(bossroom, useGrid, Dimension.MIRROR, rng:Next(), false, false, false)
 				end
 
+				--place secret rooms
 				local numSecrets = 1
 				if PlayerManager.AnyoneHasTrinket(TrinketType.TRINKET_FRAGMENTED_CARD) then
 					numSecrets = numSecrets+1
@@ -131,7 +140,7 @@ function mod.OnNewLevelVoid()
 						local numNeighbors = 0
 						for doorslot,neighborDesc in pairs(neighbors) do
 							local roomType = neighborDesc.Data.Type
-							if roomType == RoomType.ROOM_SECRET or roomType == RoomType.ROOM_SUPERSECRET or roomType == RoomType.ROOM_ULTRASECRET or roomType == RoomType.ROOM_BOSS then
+							if roomType == RoomType.ROOM_SECRET or roomType == RoomType.ROOM_BOSS then
 								numNeighbors = 0
 								break
 							end
@@ -160,6 +169,126 @@ function mod.OnNewLevelVoid()
 					end
 					if secretGrid then
 						level:TryPlaceRoom(useConfig, secretGrid, Dimension.MIRROR, rng:Next(), true, true, false)
+					end
+				end
+
+				--place super secret room
+				local validSuperSecretGrids = level:FindValidRoomPlacementLocations(supersecretConfig, Dimension.MIRROR, false, false)
+				local validSuperSecretGrids1 = {}
+				local validSuperSecretGrids2 = {}
+				local validSuperSecretGrids3 = {}
+				local validSuperSecretGrids4 = {}
+				for _,placementindex in ipairs(validSuperSecretGrids) do
+					local neighbors = level:GetNeighboringRooms(placementindex, supersecretConfig.Shape, Dimension.MIRROR)
+					local distFromBoss = 99
+					for doorslot,neighborDesc in pairs(neighbors) do
+						local neighbors1 = level:GetNeighboringRooms(neighborDesc.GridIndex, neighborDesc.Data.Shape, Dimension.MIRROR)
+						for doorslot1,neighborDesc1 in pairs(neighbors1) do
+							local roomType1 = neighborDesc1.Data.Type
+							if roomType1 == RoomType.ROOM_BOSS then
+								distFromBoss = math.min(distFromBoss,1)
+								break
+							elseif neighborDesc1.GridIndex ~= neighborDesc.GridIndex and neighborDesc1.GridIndex ~= placementindex then
+								local neighbors2 = level:GetNeighboringRooms(neighborDesc1.GridIndex, neighborDesc1.Data.Shape, Dimension.MIRROR)
+								for doorslot2,neighborDesc2 in pairs(neighbors2) do
+									local roomType2 = neighborDesc2.Data.Type
+									if roomType2 == RoomType.ROOM_BOSS then
+										distFromBoss = math.min(distFromBoss,2)
+										break
+									elseif neighborDesc2.GridIndex ~= neighborDesc1.GridIndex and neighborDesc2.GridIndex ~= neighborDesc.GridIndex and neighborDesc2.GridIndex ~= placementindex then
+										local neighbors3 = level:GetNeighboringRooms(neighborDesc2.GridIndex, neighborDesc2.Data.Shape, Dimension.MIRROR)
+										for doorslot3,neighborDesc3 in pairs(neighbors3) do
+											local roomType3 = neighborDesc3.Data.Type
+											if roomType3 == RoomType.ROOM_BOSS then
+												distFromBoss = math.min(distFromBoss,3)
+											elseif neighborDesc3.GridIndex ~= neighborDesc2.GridIndex and neighborDesc3.GridIndex ~= neighborDesc1.GridIndex and neighborDesc3.GridIndex ~= neighborDesc.GridIndex and neighborDesc3.GridIndex ~= placementindex then
+												distFromBoss = math.min(distFromBoss,4)
+											end
+										end
+									end
+								end
+							end
+						end
+					end
+					if distFromBoss >= 4 then
+						validSuperSecretGrids4[#validSuperSecretGrids4+1] = placementindex
+					elseif distFromBoss >= 3 then
+						validSuperSecretGrids3[#validSuperSecretGrids3+1] = placementindex
+					elseif distFromBoss >= 2 then
+						validSuperSecretGrids2[#validSuperSecretGrids2+1] = placementindex
+					elseif distFromBoss >= 1 then
+						validSuperSecretGrids1[#validSuperSecretGrids1+1] = placementindex
+					end
+				end
+
+				local supersecretGrid = nil
+				if #validSuperSecretGrids1 > 0 then
+					supersecretGrid = validSuperSecretGrids1[rng:RandomInt(1, #validSuperSecretGrids1)]
+				elseif #validSuperSecretGrids2 > 0 then
+					supersecretGrid = validSuperSecretGrids2[rng:RandomInt(1, #validSuperSecretGrids2)]
+				elseif #validSuperSecretGrids3 > 0 then
+					supersecretGrid = validSuperSecretGrids3[rng:RandomInt(1, #validSuperSecretGrids3)]
+				elseif #validSuperSecretGrids4 > 0 then
+					supersecretGrid = validSuperSecretGrids4[rng:RandomInt(1, #validSuperSecretGrids4)]
+				end
+				if supersecretGrid then
+					level:TryPlaceRoom(supersecretConfig, supersecretGrid, Dimension.MIRROR, rng:Next(), true, true, false)
+				end
+
+				--place ultra secret room
+				local validUltraSecretGrids = level:FindValidRoomPlacementLocations(ultrasecretConfig, Dimension.MIRROR, true, false)
+				local validUltraSecretGrids1 = {}
+				local validUltraSecretGrids2 = {}
+				local validUltraSecretGrids3 = {}
+				local validUltraSecretGrids4 = {}
+				for i=0, GridRooms.ROOM_LAST_IDX do
+					local bridges = 0
+					if not level:GetRoomByIdx(i, Dimension.MIRROR).Data
+					and not level:GetRoomByIdx(i-GridRooms.WIDTH, Dimension.MIRROR).Data
+					and not level:GetRoomByIdx(i-1, Dimension.MIRROR).Data
+					and not level:GetRoomByIdx(i+1, Dimension.MIRROR).Data
+					and not level:GetRoomByIdx(i+GridRooms.WIDTH, Dimension.MIRROR).Data then
+						for _,placementindex in ipairs(validUltraSecretGrids) do
+							if i-GridRooms.WIDTH == placementindex then
+								bridges = bridges+1
+							end
+							if i-1 == placementindex then
+								bridges = bridges+1
+							end
+							if i+1 == placementindex then
+								bridges = bridges+1
+							end
+							if i+GridRooms.WIDTH == placementindex then
+								bridges = bridges+1
+							end
+						end
+					end
+					if bridges >= 4 then
+						validUltraSecretGrids4[#validUltraSecretGrids4+1] = i
+					elseif bridges >= 3 then
+						validUltraSecretGrids3[#validUltraSecretGrids3+1] = i
+					elseif bridges >= 2 then
+						validUltraSecretGrids2[#validUltraSecretGrids2+1] = i
+					elseif bridges >= 1 then
+						validUltraSecretGrids1[#validUltraSecretGrids1+1] = i
+					end
+				end
+
+				local ultrasecretGrid = nil
+				if #validUltraSecretGrids4 > 0 then
+					ultrasecretGrid = validUltraSecretGrids4[rng:RandomInt(1, #validUltraSecretGrids4)]
+				elseif #validUltraSecretGrids3 > 0 then
+					ultrasecretGrid = validUltraSecretGrids3[rng:RandomInt(1, #validUltraSecretGrids3)]
+				elseif #validUltraSecretGrids2 > 0 then
+					ultrasecretGrid = validUltraSecretGrids2[rng:RandomInt(1, #validUltraSecretGrids2)]
+				elseif #validUltraSecretGrids1 > 0 then
+					ultrasecretGrid = validUltraSecretGrids1[rng:RandomInt(1, #validUltraSecretGrids1)]
+				end
+				if ultrasecretGrid then
+					local placedRoom = level:TryPlaceRoom(ultrasecretConfig, ultrasecretGrid, Dimension.MIRROR, rng:Next(), true, true, true)
+					if placedRoom then
+						placedRoom:SetGroup(1)
+						placedRoom.DisplayFlags = RoomDescriptor.DISPLAY_NONE
 					end
 				end
 
@@ -199,7 +328,21 @@ function mod.PreChangeRoomVoid(roomidx, dimension)
 	local stage = level:GetStage()
 	if stage == LevelStage.STAGE7 then
 		if dimension == Dimension.NORMAL then
-			return {GridRooms.ROOM_STARTING_IDX, Dimension.MIRROR}
+			if roomidx >= 0 then
+				local desiredroom = level:GetRoomByIdx(roomidx, Dimension.MIRROR)
+				if desiredroom.Data then
+					return {roomidx, Dimension.MIRROR}
+				else
+					return {GridRooms.ROOM_STARTING_IDX, Dimension.MIRROR}
+				end
+			end
+		elseif dimension == Dimension.MIRROR then
+			if roomidx < 0 then
+				local desiredroom = level:GetRoomByIdx(roomidx, Dimension.MIRROR)
+				if not desiredroom.Data then
+					return {roomidx, Dimension.NORMAL}
+				end
+			end
 		end
 	end
 end

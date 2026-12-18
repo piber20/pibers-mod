@@ -76,10 +76,10 @@ mod.CollectionPageFirstItem = Vector(121,43)
 mod.CollectionPageFirstItemCentered = Vector(37,63)
 mod.CollectionPageBulletPos = Vector(-39,-57)
 mod.CollectionPageItemNotePos = Vector(-39,-15)
-mod.CollectionPageItemIconPos = Vector(-38,-8)
+mod.CollectionPageItemIconPos = Vector(-39,-7)
 mod.CollectionPageItemIconPosCard = Vector(-41,-13)
-mod.CollectionPageItemNamePos = Vector(-20,-31)
-mod.CollectionPageItemDescPos = Vector(-19,-16)
+mod.CollectionPageItemNamePos = Vector(-21,-31)
+mod.CollectionPageItemDescPos = Vector(-21,-16)
 mod.CollectionPageItemName = ""
 mod.CollectionPageItemDesc = ""
 mod.CollectionPagePoolIconPos = Vector(356,196)
@@ -125,6 +125,10 @@ mod.CollectionPageSortPriority.CLASSIC_WOTL = 16
 mod.CollectionPageSortPriority.REBIRTH_BEFORE = 18
 mod.CollectionPageSortPriority.REBIRTH = 20
 mod.CollectionPageSortPriority.REBIRTH_1 = 22
+mod.CollectionPageSortPriority.ZODIAC = 23
+mod.CollectionPageSortPriority.ZODIAC_1 = 24
+mod.CollectionPageSortPriority.ZODIAC_2 = 25
+mod.CollectionPageSortPriority.REBIRTH_2 = 26
 mod.CollectionPageSortPriority.AFTERBIRTH_BEFORE = 28
 mod.CollectionPageSortPriority.AFTERBIRTH = 30
 mod.CollectionPageSortPriority.AFTERBIRTH_PLUS = 32
@@ -145,6 +149,7 @@ mod.CollectionPageSortPriority.COMMUNITY_REMIX_13 = 66
 mod.CollectionPageSortPriority.COMMUNITY_REMIX_14 = 68
 mod.CollectionPageSortPriority.ANTIBIRTH = 70
 mod.CollectionPageSortPriority.ANTIBIRTH_1 = 72
+mod.CollectionPageSortPriority.PLANETS = 73
 mod.CollectionPageSortPriority.ANTIBIRTH_2 = 74
 mod.CollectionPageSortPriority.ANTIBIRTH_3 = 76
 mod.CollectionPageSortPriority.ANTIBIRTH_4 = 78
@@ -200,13 +205,29 @@ function mod.GenerateCollectionMenuData()
 			elseif id <= CollectibleType.COLLECTIBLE_KEY_PIECE_2 then
 				priority = mod.CollectionPageSortPriority.REBIRTH
 
-			elseif id <= CollectibleType.COLLECTIBLE_SNACK then
+			elseif id <= CollectibleType.COLLECTIBLE_UNICORN_STUMP then
 				priority = mod.CollectionPageSortPriority.REBIRTH_1
 
-				if id == CollectibleType.COLLECTIBLE_POLAROID then
-					priority = mod.CollectionPageSortPriority.CLASSIC_WOTL
-				elseif id == CollectibleType.COLLECTIBLE_CLEAR_RUNE then
+				if id == CollectibleType.COLLECTIBLE_CLEAR_RUNE then
 					priority = mod.CollectionPageSortPriority.REPENTANCE
+				end
+
+			elseif id <= CollectibleType.COLLECTIBLE_PISCES then
+				priority = mod.CollectionPageSortPriority.ZODIAC_2
+
+				if id == CollectibleType.COLLECTIBLE_ARIES then
+					priority = mod.CollectionPageSortPriority.ZODIAC
+				elseif id == CollectibleType.COLLECTIBLE_TAURUS then
+					priority = mod.CollectionPageSortPriority.ZODIAC_1
+				end
+
+			elseif id <= CollectibleType.COLLECTIBLE_SNACK then
+				priority = mod.CollectionPageSortPriority.REBIRTH_2
+
+				if id == CollectibleType.COLLECTIBLE_GEMINI then
+					priority = mod.CollectionPageSortPriority.ZODIAC_1
+				elseif id == CollectibleType.COLLECTIBLE_POLAROID then
+					priority = mod.CollectionPageSortPriority.CLASSIC_WOTL
 				end
 
 			elseif id <= CollectibleType.COLLECTIBLE_MEGA_BLAST then
@@ -221,6 +242,10 @@ function mod.GenerateCollectionMenuData()
 
 			elseif id <= CollectibleType.COLLECTIBLE_4_5_VOLT then
 				priority = mod.CollectionPageSortPriority.ANTIBIRTH_8
+
+				if id >= CollectibleType.COLLECTIBLE_SOL and id <= CollectibleType.COLLECTIBLE_PLUTO then
+					priority = mod.CollectionPageSortPriority.PLANETS
+				end
 
 				if id <= CollectibleType.COLLECTIBLE_2SPOOKY then
 					priority = mod.CollectionPageSortPriority.ANTIBIRTH
@@ -281,9 +306,6 @@ function mod.GenerateCollectionMenuData()
 
 				elseif id == CollectibleType.COLLECTIBLE_PLAYDOUGH_COOKIE
 					or id == CollectibleType.COLLECTIBLE_BIRTHRIGHT then
-					-- id == maxs paw
-					-- id == maxs tail
-					-- id == the apple
 					priority = mod.CollectionPageSortPriority.COMMUNITY_REMIX_11
 				end
 
@@ -672,33 +694,12 @@ function mod.OnMainMenuRenderCollectionPage()
 						if mod.CollectionPageSortItem[priority] then
 							for _,id in ipairs(mod.CollectionPageSortItem[priority]) do
 								if currentindex >= firstindex and currentindex <= lastindex then
-									local renderIcon = true
-									local renderTrinketIcon = false
 									local renderPosOffset = Vector(16*(displayed%mod.CollectionPageItemsPerRow),16*(math.floor(displayed/mod.CollectionPageItemsPerRow)))
 									if not mod.IsCollectibleUnlocked(id) then
 										mod.CollectionPageTrinket:SetFrame(0)
-										renderTrinketIcon = true
-									elseif mod.CollectionPageIconOverrideCollectibles[id] then
-										if type(mod.CollectionPageIconOverrideCollectibles[id]) == "number" then
-											mod.CollectionPageCollectible:SetFrame(id-1)
-										elseif type(mod.CollectionPageIconOverrideCollectibles[id]) == "table" and mod.CollectionPageIconOverrideCollectibles[id][1] and type(mod.CollectionPageIconOverrideCollectibles[id][2]) == "number" then
-											mod.CollectionPageIconOverrideCollectibles[id][1]:SetFrame(mod.CollectionPageIconOverrideCollectibles[id][2])
-											mod.CollectionPageIconOverrideCollectibles[id][1]:Render(Isaac.WorldToMenuPosition(MainMenuType.COLLECTION, mod.CollectionPageFirstItemCentered+renderPosOffset))
-											renderIcon = false
-										else
-											mod.CollectionPageTrinket:SetFrame(TrinketType.NUM_TRINKETS)
-											renderTrinketIcon = true
-										end
-									elseif id >= CollectibleType.NUM_COLLECTIBLES then
-										mod.CollectionPageTrinket:SetFrame(TrinketType.NUM_TRINKETS)
-										renderTrinketIcon = true
-									else
-										mod.CollectionPageCollectible:SetFrame(id-1)
-									end
-									if renderTrinketIcon then
 										mod.CollectionPageTrinket:Render(Isaac.WorldToMenuPosition(MainMenuType.COLLECTION, mod.CollectionPageFirstItem+renderPosOffset))
-									elseif renderIcon then
-										mod.CollectionPageCollectible:Render(Isaac.WorldToMenuPosition(MainMenuType.COLLECTION, mod.CollectionPageFirstItem+renderPosOffset))
+									else
+										Isaac.RenderCollectionItem(id, Isaac.WorldToMenuPosition(MainMenuType.COLLECTION, mod.CollectionPageFirstItemCentered+renderPosOffset))
 									end
 									mod.CollectionPageFakeElementsInPage = displayed
 									displayed = displayed+1

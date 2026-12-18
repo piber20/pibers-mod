@@ -1,9 +1,9 @@
 local mod = Desecration
 
 local debugrooms = false
-function mod.LoadStbFromPath(stageid, mode, path)
+function mod.LoadStbFromPath(stageid, mode, path, debug)
 	local loadedrooms = RoomConfig.LoadStb(stageid, mode, path)
-	if debugrooms then
+	if debugrooms or debug then
 		local numrooms = #loadedrooms
 		if numrooms > 0 then
 			print("Loaded rooms for stage " .. stageid .. " to mode " .. mode .. " from " .. path .. " (" .. numrooms .. ")")
